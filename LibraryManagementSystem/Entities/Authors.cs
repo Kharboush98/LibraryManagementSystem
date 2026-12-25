@@ -1,6 +1,6 @@
 ﻿namespace LibraryManagementSystem.Entities
 {
-    public class Authors
+    public class Authors : BaseEntity
     {
         public string Name { get; set; } = default!;
         public string? CoverImg { get; set; }
