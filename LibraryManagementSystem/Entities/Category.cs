@@ -12,5 +12,8 @@
 
         // M Books
         public ICollection<Book> Books { get; set; } = default!;
+
+        public int AdminId { get; set; }
+        public Admin Admin { get; set; } = default!;
     }
 }

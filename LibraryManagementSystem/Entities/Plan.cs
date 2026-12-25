@@ -8,4 +8,6 @@ public class Plan : BaseEntity
     public decimal Price { get; set; }
     public bool IsActive { get; set; }
     public ICollection<Membership> Memberships { get; set; } = default!;
+    public int AdminId { get; set; }
+    public Admin Admin { get; set; } = default!;
 }

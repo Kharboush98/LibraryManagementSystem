@@ -9,7 +9,7 @@
 
         public decimal Price { get; set; }
         public decimal Rate { get; set; }
-        
+
         public string Publisher { get; set; } = default!;
         public string PublishYear { get; set; } = default!;
 
@@ -23,7 +23,9 @@
         public ICollection<Authors> Authors { get; set; } = default!;
 
         // M Categories
-        public ICollection<Category> Categories{ get; set; } = default!;
+        public ICollection<Category> Categories { get; set; } = default!;
 
+        public int AdminId { get; set; }
+        public Admin Admin { get; set; } = default!;
     }
 }
