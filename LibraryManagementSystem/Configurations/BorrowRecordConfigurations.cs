@@ -23,6 +23,13 @@ namespace LibraryManagementSystem.Configurations
                    .WithMany(b => b.BorrowRecords)
                    .HasForeignKey(br => br.BookId)
                    .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(br => br.Member)
+                   .WithMany(m => m.BorrowRecords)
+                   .HasForeignKey(br => br.MemberId)
+                   .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasKey(br => new { br.BookId, br.MemberId });
         }
     }
 }
