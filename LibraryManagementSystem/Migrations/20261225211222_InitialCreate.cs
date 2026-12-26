@@ -12,26 +12,43 @@ namespace LibraryManagementSystem.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "User",
+                name: "Admins",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
+                    HireDate = table.Column<DateOnly>(type: "date", nullable: false, defaultValueSql: "CAST(GETDATE() AS DATE)"),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GETDATE()"),
                     FullName = table.Column<string>(type: "varchar(255)", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Phone = table.Column<string>(type: "varchar(20)", nullable: false),
-                    DateOfBirth = table.Column<DateOnly>(type: "date", nullable: false),
-                    Discriminator = table.Column<string>(type: "nvarchar(8)", maxLength: 8, nullable: false),
-                    HireDate = table.Column<DateOnly>(type: "date", nullable: true),
-                    City = table.Column<string>(type: "varchar(50)", nullable: true),
-                    Street = table.Column<string>(type: "varchar(100)", nullable: true),
-                    BuildingNo = table.Column<int>(type: "int", nullable: true),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GETDATE()")
+                    DateOfBirth = table.Column<DateOnly>(type: "date", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_User", x => x.Id);
+                    table.PrimaryKey("PK_Admins", x => x.Id);
                     table.CheckConstraint("CK_User_Email", "Email Like '_%@_%._%'");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Members",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    City = table.Column<string>(type: "varchar(50)", nullable: false),
+                    Street = table.Column<string>(type: "varchar(100)", nullable: false),
+                    BuildingNo = table.Column<int>(type: "int", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GETDATE()"),
+                    FullName = table.Column<string>(type: "varchar(255)", nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Phone = table.Column<string>(type: "varchar(20)", nullable: false),
+                    DateOfBirth = table.Column<DateOnly>(type: "date", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Members", x => x.Id);
+                    table.CheckConstraint("CK_User_Email1", "Email Like '_%@_%._%'");
                 });
 
             migrationBuilder.CreateTable(
@@ -53,9 +70,9 @@ namespace LibraryManagementSystem.Migrations
                     table.PrimaryKey("PK_Authors", x => x.Id);
                     table.CheckConstraint("CK_Email", "Email Like '_%@_%._%'");
                     table.ForeignKey(
-                        name: "FK_Authors_User_AdminId",
+                        name: "FK_Authors_Admins_AdminId",
                         column: x => x.AdminId,
-                        principalTable: "User",
+                        principalTable: "Admins",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                 });
@@ -83,9 +100,9 @@ namespace LibraryManagementSystem.Migrations
                 {
                     table.PrimaryKey("PK_Books", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Books_User_AdminId",
+                        name: "FK_Books_Admins_AdminId",
                         column: x => x.AdminId,
-                        principalTable: "User",
+                        principalTable: "Admins",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                 });
@@ -106,15 +123,15 @@ namespace LibraryManagementSystem.Migrations
                 {
                     table.PrimaryKey("PK_Categories", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Categories_Categories_ParentCategoryId",
-                        column: x => x.ParentCategoryId,
-                        principalTable: "Categories",
+                        name: "FK_Categories_Admins_AdminId",
+                        column: x => x.AdminId,
+                        principalTable: "Admins",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_Categories_User_AdminId",
-                        column: x => x.AdminId,
-                        principalTable: "User",
+                        name: "FK_Categories_Categories_ParentCategoryId",
+                        column: x => x.ParentCategoryId,
+                        principalTable: "Categories",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                 });
@@ -137,9 +154,9 @@ namespace LibraryManagementSystem.Migrations
                 {
                     table.PrimaryKey("PK_Plans", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Plans_User_AdminId",
+                        name: "FK_Plans_Admins_AdminId",
                         column: x => x.AdminId,
-                        principalTable: "User",
+                        principalTable: "Admins",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                 });
@@ -189,9 +206,9 @@ namespace LibraryManagementSystem.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_BorrowRecords_User_MemberId",
+                        name: "FK_BorrowRecords_Members_MemberId",
                         column: x => x.MemberId,
-                        principalTable: "User",
+                        principalTable: "Members",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                 });
@@ -234,18 +251,24 @@ namespace LibraryManagementSystem.Migrations
                 {
                     table.PrimaryKey("PK_Memberships", x => new { x.PlanId, x.MemberId });
                     table.ForeignKey(
+                        name: "FK_Memberships_Members_MemberId",
+                        column: x => x.MemberId,
+                        principalTable: "Members",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "FK_Memberships_Plans_PlanId",
                         column: x => x.PlanId,
                         principalTable: "Plans",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Memberships_User_MemberId",
-                        column: x => x.MemberId,
-                        principalTable: "User",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_User_Phone",
+                table: "Admins",
+                column: "Phone",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Authors_AdminId",
@@ -289,6 +312,12 @@ namespace LibraryManagementSystem.Migrations
                 column: "ParentCategoryId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_User_Phone",
+                table: "Members",
+                column: "Phone",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Memberships_MemberId",
                 table: "Memberships",
                 column: "MemberId");
@@ -297,12 +326,6 @@ namespace LibraryManagementSystem.Migrations
                 name: "IX_Plans_AdminId",
                 table: "Plans",
                 column: "AdminId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_User_Phone",
-                table: "User",
-                column: "Phone",
-                unique: true);
         }
 
         /// <inheritdoc />
@@ -330,10 +353,13 @@ namespace LibraryManagementSystem.Migrations
                 name: "Books");
 
             migrationBuilder.DropTable(
+                name: "Members");
+
+            migrationBuilder.DropTable(
                 name: "Plans");
 
             migrationBuilder.DropTable(
-                name: "User");
+                name: "Admins");
         }
     }
 }

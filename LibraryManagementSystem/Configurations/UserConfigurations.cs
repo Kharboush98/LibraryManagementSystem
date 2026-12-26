@@ -3,9 +3,9 @@ using LibraryManagementSystem.Entities;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 namespace LibraryManagementSystem.Configurations;
 
-public class UserConfigurations : IEntityTypeConfiguration<User>
+public class UserConfigurations<T> : IEntityTypeConfiguration<T> where T : User
 {
-    public void Configure(EntityTypeBuilder<User> builder)
+    public void Configure(EntityTypeBuilder<T> builder)
     {
         builder.Property(u => u.CreatedAt).HasDefaultValueSql("GETDATE()");
         builder.Property(u => u.FullName).HasColumnType("varchar(255)").IsRequired();

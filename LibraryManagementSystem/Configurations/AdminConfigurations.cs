@@ -3,10 +3,12 @@ using LibraryManagementSystem.Entities;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 namespace LibraryManagementSystem.Configurations;
 
-public class AdminConfigurations : IEntityTypeConfiguration<Admin>
+public class AdminConfigurations : UserConfigurations<Admin>, IEntityTypeConfiguration<Admin>
 {
     public void Configure(EntityTypeBuilder<Admin> builder)
     {
+        builder.Property(br => br.HireDate).HasDefaultValueSql("CAST(GETDATE() AS DATE)");
+
         builder.HasMany(ad => ad.Plans)
                 .WithOne(p => p.Admin)
                 .HasForeignKey(p => p.AdminId)
@@ -26,5 +28,7 @@ public class AdminConfigurations : IEntityTypeConfiguration<Admin>
                 .WithOne(c => c.Admin)
                 .HasForeignKey(c => c.AdminId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+        base.Configure(builder);
     }
 }

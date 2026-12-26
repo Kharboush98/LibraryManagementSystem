@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace LibraryManagementSystem.Migrations
 {
     [DbContext(typeof(LibraryDbContext))]
-    [Migration("20261225184209_InitialCreate")]
+    [Migration("20261225211222_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -53,6 +53,51 @@ namespace LibraryManagementSystem.Migrations
                     b.HasIndex("CategoriesId");
 
                     b.ToTable("BookCategories", (string)null);
+                });
+
+            modelBuilder.Entity("LibraryManagementSystem.Entities.Admin", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<DateOnly>("DateOfBirth")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateOnly>("HireDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("date")
+                        .HasDefaultValueSql("CAST(GETDATE() AS DATE)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("varchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Phone")
+                        .IsUnique()
+                        .HasDatabaseName("IX_User_Phone");
+
+                    b.ToTable("Admins", t =>
+                        {
+                            t.HasCheckConstraint("CK_User_Email", "Email Like '_%@_%._%'");
+                        });
                 });
 
             modelBuilder.Entity("LibraryManagementSystem.Entities.Authors", b =>
@@ -238,6 +283,58 @@ namespace LibraryManagementSystem.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("LibraryManagementSystem.Entities.Member", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BuildingNo")
+                        .HasColumnType("int");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<DateOnly>("DateOfBirth")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<string>("Street")
+                        .IsRequired()
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Phone")
+                        .IsUnique()
+                        .HasDatabaseName("IX_User_Phone");
+
+                    b.ToTable("Members", t =>
+                        {
+                            t.HasCheckConstraint("CK_User_Email", "Email Like '_%@_%._%'")
+                                .HasName("CK_User_Email1");
+                        });
+                });
+
             modelBuilder.Entity("LibraryManagementSystem.Entities.Membership", b =>
                 {
                     b.Property<int>("PlanId")
@@ -298,93 +395,6 @@ namespace LibraryManagementSystem.Migrations
                     b.HasIndex("AdminId");
 
                     b.ToTable("Plans");
-                });
-
-            modelBuilder.Entity("LibraryManagementSystem.Entities.User", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("GETDATE()");
-
-                    b.Property<DateOnly>("DateOfBirth")
-                        .HasColumnType("date");
-
-                    b.Property<string>("Discriminator")
-                        .IsRequired()
-                        .HasMaxLength(8)
-                        .HasColumnType("nvarchar(8)");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("FullName")
-                        .IsRequired()
-                        .HasColumnType("varchar(255)");
-
-                    b.Property<string>("Phone")
-                        .IsRequired()
-                        .HasColumnType("varchar(20)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Phone")
-                        .IsUnique()
-                        .HasDatabaseName("IX_User_Phone");
-
-                    b.ToTable("User", t =>
-                        {
-                            t.HasCheckConstraint("CK_User_Email", "Email Like '_%@_%._%'");
-                        });
-
-                    b.HasDiscriminator<string>("Discriminator").HasValue("User");
-
-                    b.UseTphMappingStrategy();
-                });
-
-            modelBuilder.Entity("LibraryManagementSystem.Entities.Admin", b =>
-                {
-                    b.HasBaseType("LibraryManagementSystem.Entities.User");
-
-                    b.Property<DateOnly>("HireDate")
-                        .HasColumnType("date");
-
-                    b.ToTable(t =>
-                        {
-                            t.HasCheckConstraint("CK_User_Email", "Email Like '_%@_%._%'");
-                        });
-
-                    b.HasDiscriminator().HasValue("Admin");
-                });
-
-            modelBuilder.Entity("LibraryManagementSystem.Entities.Member", b =>
-                {
-                    b.HasBaseType("LibraryManagementSystem.Entities.User");
-
-                    b.Property<int>("BuildingNo")
-                        .HasColumnType("int");
-
-                    b.Property<string>("City")
-                        .IsRequired()
-                        .HasColumnType("varchar(50)");
-
-                    b.Property<string>("Street")
-                        .IsRequired()
-                        .HasColumnType("varchar(100)");
-
-                    b.ToTable(t =>
-                        {
-                            t.HasCheckConstraint("CK_User_Email", "Email Like '_%@_%._%'");
-                        });
-
-                    b.HasDiscriminator().HasValue("Member");
                 });
 
             modelBuilder.Entity("AuthorsBook", b =>
@@ -506,21 +516,6 @@ namespace LibraryManagementSystem.Migrations
                     b.Navigation("Admin");
                 });
 
-            modelBuilder.Entity("LibraryManagementSystem.Entities.Book", b =>
-                {
-                    b.Navigation("BorrowRecords");
-                });
-
-            modelBuilder.Entity("LibraryManagementSystem.Entities.Category", b =>
-                {
-                    b.Navigation("SubCategories");
-                });
-
-            modelBuilder.Entity("LibraryManagementSystem.Entities.Plan", b =>
-                {
-                    b.Navigation("Memberships");
-                });
-
             modelBuilder.Entity("LibraryManagementSystem.Entities.Admin", b =>
                 {
                     b.Navigation("Authors");
@@ -532,10 +527,25 @@ namespace LibraryManagementSystem.Migrations
                     b.Navigation("Plans");
                 });
 
+            modelBuilder.Entity("LibraryManagementSystem.Entities.Book", b =>
+                {
+                    b.Navigation("BorrowRecords");
+                });
+
+            modelBuilder.Entity("LibraryManagementSystem.Entities.Category", b =>
+                {
+                    b.Navigation("SubCategories");
+                });
+
             modelBuilder.Entity("LibraryManagementSystem.Entities.Member", b =>
                 {
                     b.Navigation("BorrowRecords");
 
+                    b.Navigation("Memberships");
+                });
+
+            modelBuilder.Entity("LibraryManagementSystem.Entities.Plan", b =>
+                {
                     b.Navigation("Memberships");
                 });
 #pragma warning restore 612, 618
