@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using LibraryManagementSystem.DTOs;
+using LibraryManagementSystem.Entities;
 
 namespace LibraryManagementSystem.Profiles
 {
@@ -6,7 +8,13 @@ namespace LibraryManagementSystem.Profiles
     {
         public MappingProfile()
         {
-            
+            MapPlan();
+        }
+
+        private void MapPlan()
+        {
+            CreateMap<Plan, PlanDto>();
+            CreateMap<PlanDto, Plan>();
         }
     }
 }

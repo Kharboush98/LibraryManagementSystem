@@ -1,5 +1,10 @@
 
 using LibraryManagementSystem.Contexts;
+using LibraryManagementSystem.Profiles;
+using LibraryManagementSystem.Repositories.Classes;
+using LibraryManagementSystem.Repositories.Interfaces;
+using LibraryManagementSystem.Services.Classes;
+using LibraryManagementSystem.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagementSystem
@@ -23,6 +28,9 @@ namespace LibraryManagementSystem
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
 
+            builder.Services.AddAutoMapper(configs => configs.AddProfile(new MappingProfile()));
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
 
             var app = builder.Build();
 
@@ -37,7 +45,6 @@ namespace LibraryManagementSystem
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 
