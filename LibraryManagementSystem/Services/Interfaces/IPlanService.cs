@@ -1,5 +1,5 @@
 using LibraryManagementSystem.Entities;
-using LibraryManagementSystem.DTOs;
+using LibraryManagementSystem.DTOs.Plan;
 namespace LibraryManagementSystem.Services.Interfaces;
 
 public interface IPlanService

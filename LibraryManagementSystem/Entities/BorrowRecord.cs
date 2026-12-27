@@ -2,7 +2,7 @@
 
 namespace LibraryManagementSystem.Entities
 {
-    public class BorrowRecord
+    public class BorrowRecord : BaseEntity
     {
         public DateOnly BorrowDate { get; set; }
         public DateOnly DueDate { get; set; }

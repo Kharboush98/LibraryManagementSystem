@@ -1,4 +1,4 @@
-namespace LibraryManagementSystem.DTOs;
+namespace LibraryManagementSystem.DTOs.Plan;
 
 public class PlanDto
 {

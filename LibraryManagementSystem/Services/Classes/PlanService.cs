@@ -1,8 +1,8 @@
 using LibraryManagementSystem.Entities;
 using LibraryManagementSystem.Repositories.Interfaces;
 using LibraryManagementSystem.Services.Interfaces;
-using LibraryManagementSystem.DTOs;
 using AutoMapper;
+using LibraryManagementSystem.DTOs.Plan;
 
 namespace LibraryManagementSystem.Services.Classes;
 

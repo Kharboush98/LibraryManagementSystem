@@ -1,7 +1,7 @@
 using LibraryManagementSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using LibraryManagementSystem.DTOs;
 using LibraryManagementSystem.Entities;
+using LibraryManagementSystem.DTOs.Plan;
 
 namespace LibraryManagementSystem.Controllers;
 
