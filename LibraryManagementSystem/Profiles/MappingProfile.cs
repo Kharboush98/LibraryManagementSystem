@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using LibraryManagementSystem.DTOs.Author;
+using LibraryManagementSystem.Entities;
 
 namespace LibraryManagementSystem.Profiles
 {
@@ -6,7 +8,14 @@ namespace LibraryManagementSystem.Profiles
     {
         public MappingProfile()
         {
-            
+            MapAuthor();
+        }
+
+        private void MapAuthor()
+        {
+            CreateMap<Authors, AuthorDto>();
+            CreateMap<CreateAuthorDto, Authors>();
+            CreateMap<UpdateAuthorDto, Authors>();
         }
     }
 }
