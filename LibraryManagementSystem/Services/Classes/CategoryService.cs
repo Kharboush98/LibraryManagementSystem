@@ -1,6 +1,4 @@
 ﻿using AutoMapper;
-using ClinicManagement.Exceptions;
-using LibraryManagementSystem.DTOs.Author;
 using LibraryManagementSystem.DTOs.Category;
 using LibraryManagementSystem.Entities;
 using LibraryManagementSystem.Exceptions;

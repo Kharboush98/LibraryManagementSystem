@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
 
-namespace ClinicManagement.Exceptions
+namespace LibraryManagementSystem.Exceptions
 {
     public class GlobalExceptionHandler : IExceptionHandler
     {
