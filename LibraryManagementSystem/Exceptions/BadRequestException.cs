@@ -1,6 +1,4 @@
-﻿using ClinicManagement.Exceptions;
-
-namespace LibraryManagementSystem.Exceptions
+﻿namespace LibraryManagementSystem.Exceptions
 {
     public class BadRequestException : AppException
     {

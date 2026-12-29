@@ -27,6 +27,15 @@ namespace LibraryManagementSystem.Repositories.Classes
             return await _set.FindAsync([id], ct);
         }
 
+        public async Task<IEnumerable<TEntity>> GetByIdsAsync(IEnumerable<int> ids, CancellationToken ct = default)
+        {
+            var distinctIds = ids.Distinct().ToList();
+            if(distinctIds.Count == 0)
+                return new List<TEntity>();
+
+            return await _set.Where(e => distinctIds.Contains(e.Id)).ToListAsync(ct);
+        }
+
         public async Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken ct = default)
         {
             return await _set.AnyAsync(predicate, ct);
