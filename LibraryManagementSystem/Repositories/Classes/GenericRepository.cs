@@ -18,11 +18,11 @@ namespace LibraryManagementSystem.Repositories.Classes
             _set = dbContext.Set<TEntity>();
         }
 
-        public async Task<IEnumerable<TEntity>> GetAllAsync(CancellationToken ct = default)
+        public virtual async Task<IEnumerable<TEntity>> GetAllAsync(CancellationToken ct = default)
         {
             return await _set.AsNoTracking().ToListAsync(ct);
         }
-        public async Task<TEntity?> GetByIdAsync(int id, CancellationToken ct = default)
+        public virtual async Task<TEntity?> GetByIdAsync(int id, CancellationToken ct = default)
         {
             return await _set.FindAsync([id], ct);
         }

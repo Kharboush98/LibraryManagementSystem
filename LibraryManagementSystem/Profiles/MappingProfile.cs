@@ -1,11 +1,7 @@
 ﻿using AutoMapper;
-<<<<<<< HEAD
 using LibraryManagementSystem.DTOs.Author;
+using LibraryManagementSystem.DTOs.Category;
 using LibraryManagementSystem.DTOs.Plan;
-
-=======
-using LibraryManagementSystem.DTOs;
->>>>>>> Dev
 using LibraryManagementSystem.Entities;
 
 namespace LibraryManagementSystem.Profiles
@@ -16,6 +12,7 @@ namespace LibraryManagementSystem.Profiles
         {
             MapAuthor();
             MapPlan();
+            MapCategory();
         }
 
         private void MapAuthor()
@@ -29,6 +26,17 @@ namespace LibraryManagementSystem.Profiles
         {
             CreateMap<Plan, PlanDto>();
             CreateMap<PlanDto, Plan>();
+        }
+
+        private void MapCategory()
+        {
+            CreateMap<Category, CategoryDto>()
+                .ForMember(dest => dest.ParentCategoryName, opt => opt.MapFrom(src => src.ParentCategory != null ? src.ParentCategory.Name : null))
+                .ForMember(dest => dest.BookCount, opt => opt.MapFrom(src => src.Books != null ? src.Books.Count : 0));
+
+            CreateMap<Category, SubCategoryDto>();
+
+            CreateMap<CreateCategoryDto, Category>();
         }
     }
 }
