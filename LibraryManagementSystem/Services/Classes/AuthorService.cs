@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
-using ClinicManagement.Exceptions;
 using LibraryManagementSystem.DTOs.Author;
 using LibraryManagementSystem.Entities;
+using LibraryManagementSystem.Exceptions;
 using LibraryManagementSystem.Repositories.Interfaces;
 using LibraryManagementSystem.Services.Interfaces;
 
@@ -41,7 +41,7 @@ namespace LibraryManagementSystem.Services.Classes
             var author = _mapper.Map<Authors>(authorDto);
             
             // For testing Only
-            //author.AdminId = 1;
+            author.AdminId = 1;
 
             await _authorRepo.AddAsync(author, ct);
             return _mapper.Map<AuthorDto>(author);
@@ -54,7 +54,7 @@ namespace LibraryManagementSystem.Services.Classes
                 return false;
 
             // For testing Only
-            //author.AdminId = 1;
+            author.AdminId = 1;
 
             var res = await _authorRepo.DeleteAsync(author, ct);
             return res > 0;
@@ -67,7 +67,7 @@ namespace LibraryManagementSystem.Services.Classes
                 return false;
 
             // For testing Only
-            //author.AdminId = 1;
+            author.AdminId = 1;
 
             if (await _authorRepo.AnyAsync(C => C.Name == authorDto.Name && C.Id != id, ct))
                 throw new ConflictException($"Author with name '{authorDto.Name}' already exists ");

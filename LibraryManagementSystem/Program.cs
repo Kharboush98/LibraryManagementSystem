@@ -1,6 +1,6 @@
-using ClinicManagement.Exceptions;
 using LibraryManagementSystem.Contexts;
 using LibraryManagementSystem.Entities.Identity;
+using LibraryManagementSystem.Exceptions;
 using LibraryManagementSystem.Profiles;
 using LibraryManagementSystem.Repositories.Classes;
 using LibraryManagementSystem.Repositories.Interfaces;
@@ -30,10 +30,19 @@ namespace LibraryManagementSystem
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
 
+            #region Dependncy Injection
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             builder.Services.AddScoped<IAuthorService, AuthorService>();
+
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
+
+            builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+            builder.Services.AddScoped<ICategoryService, CategoryService>();
+
+            builder.Services.AddScoped<IBookRepository, BookRepository>();
+            builder.Services.AddScoped<IBookService, BookService>();
+            #endregion
 
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
             {

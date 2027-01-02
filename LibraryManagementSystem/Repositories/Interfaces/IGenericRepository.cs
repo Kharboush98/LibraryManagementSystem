@@ -7,6 +7,7 @@ namespace LibraryManagementSystem.Repositories.Interfaces
     {
         Task<IEnumerable<TEntity>> GetAllAsync(CancellationToken ct = default);
         Task<TEntity?> GetByIdAsync(int id, CancellationToken ct = default);
+        Task<IEnumerable<TEntity>> GetByIdsAsync(IEnumerable<int> ids, CancellationToken ct = default);
         Task<int> AddAsync(TEntity entity, CancellationToken ct = default);
         Task<int> UpdateAsync(TEntity entity, CancellationToken ct = default);
         Task<int> DeleteAsync(TEntity entity, CancellationToken ct = default);

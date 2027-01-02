@@ -1,4 +1,4 @@
-﻿namespace ClinicManagement.Exceptions
+﻿namespace LibraryManagementSystem.Exceptions
 {
     public class ConflictException : AppException
     {
