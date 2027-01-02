@@ -1,11 +1,6 @@
 ﻿using AutoMapper;
-<<<<<<< HEAD
 using LibraryManagementSystem.DTOs.Author;
 using LibraryManagementSystem.DTOs.Plan;
-
-=======
-using LibraryManagementSystem.DTOs;
->>>>>>> Dev
 using LibraryManagementSystem.Entities;
 
 namespace LibraryManagementSystem.Profiles

@@ -1,19 +1,12 @@
-
 using ClinicManagement.Exceptions;
 using LibraryManagementSystem.Contexts;
-<<<<<<< HEAD
 using LibraryManagementSystem.Entities.Identity;
-=======
->>>>>>> Dev
 using LibraryManagementSystem.Profiles;
 using LibraryManagementSystem.Repositories.Classes;
 using LibraryManagementSystem.Repositories.Interfaces;
 using LibraryManagementSystem.Services.Classes;
 using LibraryManagementSystem.Services.Interfaces;
-<<<<<<< HEAD
 using Microsoft.AspNetCore.Identity;
-=======
->>>>>>> Dev
 using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagementSystem
@@ -41,7 +34,6 @@ namespace LibraryManagementSystem
             builder.Services.AddScoped<IAuthorService, AuthorService>();
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
-
 
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
             {
